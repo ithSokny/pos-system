@@ -1,0 +1,181 @@
+/* You can add global styles to this file, and also import other style files */
+@font-face {
+    font-family: Kantumruy;
+    src: url("./assets/font/Kantumruy.woff2");
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Gilroy;
+    src: url("./assets/font/Gilroy-Medium.woff2");
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("./assets/font/Inter.ttf");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+    font-family: barcode-font;
+    src: url("./assets/font/code39.woff2");
+    font-style: normal;
+    font-display: swap;
+}
+
+*:not(.fas):not(.fab) {
+    font-family: Inter, Kantumruy, serif;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+//@media only screen {
+//  body {
+//    min-width: 1280px;
+//  }
+//}
+
+body {
+    margin: 0;
+    font-family: Kantumruy, "Helvetica Neue", sans-serif;
+}
+
+//@import "./assets/fontawesome/less/_variables";
+//@import "./assets/fontawesome/less/solid";
+//@import "./assets/fontawesome/less/brands";
+//@import "./assets/fontawesome/less/fontawesome";
+
+/* receipt preview & printing. */
+app-receipt-preview {
+    visibility: hidden;
+    position: fixed;
+    left: 24px;
+    top: 0;
+    right: 24px;
+}
+
+@media print {
+    //@page vertical {
+    //  size: A4 portrait;
+    //}
+    //@page landscape {
+    //  size: A4 landscape;
+    //}
+
+    body * {
+        visibility: hidden;
+    }
+
+    .print-visible,
+    .print-visible * {
+        visibility: visible;
+
+        .print-hidden,
+        .print-hidden * {
+            visibility: hidden;
+        }
+    }
+
+    .print-visible {
+        //left: 24px;
+        //top: 0;
+        //right: 24px;
+    }
+
+    app-receipt-preview {
+        @extend .print-visible;
+    }
+
+    .landscape-mode {
+        size: A4 landscape !important;
+    }
+
+    app-receipt-preview,
+    app-receipt-preview * {
+        visibility: visible;
+    }
+
+    .print-visible {
+        position: unset !important;
+    }
+
+    .page-header,
+    .ant-layout-header,
+    nz-sider,
+    .report-filter {
+        display: none !important;
+    }
+
+    .inner-content {
+        padding: 0 !important;
+    }
+
+    .ant-layout-content {
+        margin: 0 !important;
+    }
+
+    .ant-layout {
+        overflow-x: unset !important;
+    }
+
+    .page-content,
+    .report-container {
+        overflow-y: unset !important;
+    }
+}
+
+.cdk-overlay-dark-backdrop {
+    background-color: inherit;
+}
+
+/* Global Style */
+.text-m {
+    font-family: moul-font, Roboto, monospace !important;
+}
+
+:root {
+    --primary-color: #008080;
+    --primary-color-hover: #009191;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --gray-color: #808080;
+    --background-color: #eee;
+}
+
+td>span.subtext {
+    font-size: 0.8em;
+}
+
+td>p {
+    margin-bottom: 0px !important;
+}
+.ant-btn-primary, .ant-btn-primary:active, .ant-btn-primary:focus {
+    color: #fff;
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.045);
+}
+
+.ant-btn-primary:hover {
+    color: #fff;
+    border-color: var(--primary-color-hover);
+    background: var(--primary-color-hover);
+}
+a{
+    color: var(--primary-color);
+}
+a:hover{
+    color: var(--primary-color-hover);
+}
+
+.ant-tabs-tab + .ant-tabs-tab {
+    margin: 0 0 0 4px;
+}
